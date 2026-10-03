@@ -1,5 +1,5 @@
 /* ======================================================================== */
-/* IMPORTAÇÃO DE COMPONENTES */
+/* IMPORTAÇÃO DE SEÇÕES */
 import HeroSection from "./components/HeroSection"
 import ServicesSection from "./components/ServicesSection"
 import WhyUsSection from "@/components/sections/WhyUsSection"

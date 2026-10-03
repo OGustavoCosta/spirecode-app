@@ -1,5 +1,6 @@
 /* ======================================================================== */
-/* IMPORTAÇÃO DE COMPONENTES */
+/* IMPORTAÇÃO DE SEÇÕES */
+import CasesSection from "./components/CasesSection"
 import PostsSection from "@/components/sections/PostsSection"
 
 /* ======================================================================== */
@@ -11,6 +12,7 @@ export const metadata = {
 function CasesPage() {
   return (
     <>
+      <CasesSection/>
       <PostsSection/>
     </>
   )

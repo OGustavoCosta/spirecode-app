@@ -47,6 +47,8 @@
 
   html{
     font-family: var(--font-ds-base);
+    color: var(--color-ds-pine);
+    scroll-behavior: smooth
   }
 }
 
