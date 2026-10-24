@@ -216,9 +216,23 @@ export interface Case {
     'Site' | 'Landing page' | 'E-commerce' | 'Sistema sob medida' | 'ERP' | 'Identidade visual' | 'Time alocado'
   )[];
   /**
-   * Ramo em que o cliente atua.
+   * Ramo do cliente em uma palavra ou duas. Aparece nos cards e alimenta o contador da página de cases. Para incluir um segmento novo, edite as opções em Cases.ts.
    */
-  segments: string;
+  segments:
+    | 'Hotelaria'
+    | 'Turismo'
+    | 'Saúde'
+    | 'Educação'
+    | 'Varejo'
+    | 'Alimentos e bebidas'
+    | 'Construção civil'
+    | 'Indústria'
+    | 'Logística'
+    | 'Finanças';
+  /**
+   * Texto sobre o ramo em que o cliente atua, exibido na página do case.
+   */
+  segmentsDescription: string;
   /**
    * Blocos de conteúdo da página do case. A ordem aqui é a ordem do sumário lateral.
    */
@@ -398,6 +412,7 @@ export interface CasesSelect<T extends boolean = true> {
   description?: T;
   services?: T;
   segments?: T;
+  segmentsDescription?: T;
   sections?:
     | T
     | {

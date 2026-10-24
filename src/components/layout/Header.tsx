@@ -19,12 +19,14 @@ import Image from 'next/image';
 
 function Header({ fixed }: {fixed?: boolean}){
   return(
-    <header className={`header background-section flex flex-col items-center w-full absolute text-ds-pine font-ds-ibm-mono z-10 border-ds-neutral-200 ${fixed ? 'border-b py-4 sticky top-0 bg-ds-neutral-50' : 'py-6'}`}>
+    <header className={`header background-section flex flex-col items-center w-full absolute text-ds-pine font-ds-ibm-mono z-50 border-ds-neutral-200 ${fixed ? 'border-b py-4 top-0 bg-ds-neutral-50 fixed w-full' : 'py-6'}`}>
       {/* HEADER PRINCIPAL */}
       <div className={`header__main max-w-content w-full flex items-center ${fixed ? 'justify-between' : 'justify-center'}`}>
         {/* LOGO */}
-        <motion.div className={`header__logo ${fixed ? '' : 'hidden'}`} aria-hidden="true">
-          <Image src={spire} alt="" className="header__img"/>
+        <motion.div className={`header__logo ${fixed ? '' : 'hidden'}`}>
+          <Link href="/" aria-label="Spire - Ir para a página inicial">
+            <Image src={spire} alt="" className="header__img"/>
+          </Link>
         </motion.div>
 
         {/* MENU MOBILE */}

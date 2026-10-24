@@ -1,7 +1,8 @@
 'use client'
 
 import Link from "next/link"
-import { useState, useEffect } from "react"
+import { usePathname } from "next/navigation"
+import { useState, useEffect, useRef } from "react"
 import { FocusTrap } from "focus-trap-react"
 
 import { X, Menu } from "lucide-react"
@@ -11,6 +12,8 @@ import { fadeDownItem } from "@/lib/animation"
 
 function HeaderDrawer({ fixed }: {fixed: boolean}){
   const [isOpen, setIsOpen] = useState(false)
+  const pathname = usePathname()
+  const hasHistoryEntry = useRef(false)
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : ''
@@ -18,9 +21,46 @@ function HeaderDrawer({ fixed }: {fixed: boolean}){
     return () => {
       document.body.style.overflow = ''
     }
-  }), [isOpen]
+  }, [isOpen])
 
+  // Botão "voltar" do navegador fecha o drawer
+  useEffect(() => {
+    function handlePopState() {
+      hasHistoryEntry.current = false
+      setIsOpen(false)
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
+  // Mudou de rota: fecha o drawer sem mexer no histórico
+  useEffect(() => {
+    hasHistoryEntry.current = false
+    setIsOpen(false)
+  }, [pathname])
+
+  function open() {
+    if (!hasHistoryEntry.current) {
+      // Preserva o state do Next (__NA etc.), senão ele recarrega a página no popstate
+      window.history.pushState({ ...window.history.state, drawer: true }, '')
+      hasHistoryEntry.current = true
+    }
+    setIsOpen(true)
+  }
+
+  // Fecha desfazendo a entrada criada no open(); o popstate cuida do resto
   function close() {
+    if (hasHistoryEntry.current) {
+      window.history.back()
+    } else {
+      setIsOpen(false)
+    }
+  }
+
+  // Fecha sem voltar no histórico (links âncora, que navegam por conta própria)
+  function closeKeepingHistory() {
+    hasHistoryEntry.current = false
     setIsOpen(false)
   }
 
@@ -29,7 +69,7 @@ function HeaderDrawer({ fixed }: {fixed: boolean}){
       {/* BOTÃO SANDUÍCHE */}
       <motion.button
         className={`headerDrawer__button md:hidden cursor-pointer ${fixed ? 'bg-ds-off-white p-2 rounded-lg fixed top-[40px] right-[32px]' : ''}`}
-        onClick={() => setIsOpen(true)}
+        onClick={open}
         aria-label="Abrir menu de navegação"
         aria-expanded={isOpen}
         aria-controls="header-drawer"
@@ -70,11 +110,11 @@ function HeaderDrawer({ fixed }: {fixed: boolean}){
 
           <nav className="headerDrawer__navigation">
             <ul className="headerDrawer__list grid gap-1">
-              <li className="headerDrawer__item"><Link href="/" className="headerDrawer__link py-1 link-underline" onClick={close}>Início</Link></li>
-              <li className="headerDrawer__item"><Link href="/cases" className="headerDrawer__link py-1 link-underline" onClick={close}>Cases</Link></li>
-              <li className="headerDrawer__item"><Link href="/servicos" className="headerDrawer__link py-1 link-underline" onClick={close}>Serviços</Link></li>
-              <li className="headerDrawer__item"><Link href="/blog" className="headerDrawer__link py-1 link-underline" onClick={close}>Blog</Link></li>
-              <li className="headerDrawer__item"><a href="#contato" className="headerDrawer__link py-1 link-underline" onClick={close}>Contato</a></li>
+              <li className="headerDrawer__item"><Link href="/" className="headerDrawer__link py-1 link-underline" onClick={closeKeepingHistory}>Início</Link></li>
+              <li className="headerDrawer__item"><Link href="/cases" className="headerDrawer__link py-1 link-underline" onClick={closeKeepingHistory}>Cases</Link></li>
+              <li className="headerDrawer__item"><Link href="/servicos" className="headerDrawer__link py-1 link-underline" onClick={closeKeepingHistory}>Serviços</Link></li>
+              <li className="headerDrawer__item"><Link href="/blog" className="headerDrawer__link py-1 link-underline" onClick={closeKeepingHistory}>Blog</Link></li>
+              <li className="headerDrawer__item"><a href="#contato" className="headerDrawer__link py-1 link-underline" onClick={closeKeepingHistory}>Contato</a></li>
             </ul>
           </nav>
         </div>

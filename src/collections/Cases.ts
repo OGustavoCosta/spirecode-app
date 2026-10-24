@@ -159,14 +159,37 @@ export const Cases: CollectionConfig = {
       },
     },
 
-    /* SEGMENTOS DE ATUAÇÃO */
+    /* SEGMENTO */
     {
       name: 'segments',
-      label: 'Segmento de atuação',
+      label: 'Segmento',
+      type: 'select',
+      required: true,
+      options: [
+        'Hotelaria',
+        'Turismo',
+        'Saúde',
+        'Educação',
+        'Varejo',
+        'Alimentos e bebidas',
+        'Construção civil',
+        'Indústria',
+        'Logística',
+        'Finanças',
+      ],
+      admin: {
+        description: 'Ramo do cliente em uma palavra ou duas. Aparece nos cards e alimenta o contador da página de cases. Para incluir um segmento novo, edite as opções em Cases.ts.',
+      },
+    },
+
+    /* SOBRE O SEGMENTO */
+    {
+      name: 'segmentsDescription',
+      label: 'Sobre o segmento',
       type: 'text',
       required: true,
       admin: {
-        description: 'Ramo em que o cliente atua.',
+        description: 'Texto sobre o ramo em que o cliente atua, exibido na página do case.',
       },
     },
 
