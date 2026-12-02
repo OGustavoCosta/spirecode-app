@@ -1,9 +1,12 @@
-import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+
+/* ======================================================================== */
+/* ARMAZENAMENTO */
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { s3Storage } from '@payloadcms/storage-s3'
 
 /* ======================================================================== */
@@ -55,7 +58,7 @@ export default buildConfig({
         endpoint: process.env.R2_ENDPOINT || '',
         region: 'auto',
         credentials: {
-          accessKeyId: process.env.R2_ACCESS_KEY_ID || '',
+          accessKeyId: process.env.R2_ACCESS_KEY_ID ||                                                                                                                           '',
           secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || '',
         },
       },

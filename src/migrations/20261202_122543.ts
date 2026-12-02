@@ -4,9 +4,11 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
    CREATE TYPE "public"."enum_cases_services" AS ENUM('Site', 'Landing page', 'E-commerce', 'Sistema sob medida', 'ERP', 'Identidade visual', 'Time alocado');
   CREATE TYPE "public"."enum_cases_sections_variant" AS ENUM('title', 'logo');
+  CREATE TYPE "public"."enum_cases_segments" AS ENUM('Hotelaria', 'Turismo', 'Saúde', 'Educação', 'Varejo', 'Alimentos e bebidas', 'Construção civil', 'Indústria', 'Logística', 'Finanças');
   CREATE TYPE "public"."enum_cases_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum__cases_v_version_services" AS ENUM('Site', 'Landing page', 'E-commerce', 'Sistema sob medida', 'ERP', 'Identidade visual', 'Time alocado');
   CREATE TYPE "public"."enum__cases_v_version_sections_variant" AS ENUM('title', 'logo');
+  CREATE TYPE "public"."enum__cases_v_version_segments" AS ENUM('Hotelaria', 'Turismo', 'Saúde', 'Educação', 'Varejo', 'Alimentos e bebidas', 'Construção civil', 'Indústria', 'Logística', 'Finanças');
   CREATE TYPE "public"."enum__cases_v_version_status" AS ENUM('draft', 'published');
   CREATE TABLE "users_sessions" (
   	"_order" integer NOT NULL,
@@ -74,7 +76,8 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"website_url" varchar,
   	"excerpt" varchar,
   	"description" varchar,
-  	"segments" varchar,
+  	"segments" "enum_cases_segments",
+  	"segments_description" varchar,
   	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
   	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
   	"_status" "enum_cases_status" DEFAULT 'draft'
@@ -111,7 +114,8 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"version_website_url" varchar,
   	"version_excerpt" varchar,
   	"version_description" varchar,
-  	"version_segments" varchar,
+  	"version_segments" "enum__cases_v_version_segments",
+  	"version_segments_description" varchar,
   	"version_updated_at" timestamp(3) with time zone,
   	"version_created_at" timestamp(3) with time zone,
   	"version__status" "enum__cases_v_version_status" DEFAULT 'draft',
@@ -263,8 +267,10 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "payload_migrations" CASCADE;
   DROP TYPE "public"."enum_cases_services";
   DROP TYPE "public"."enum_cases_sections_variant";
+  DROP TYPE "public"."enum_cases_segments";
   DROP TYPE "public"."enum_cases_status";
   DROP TYPE "public"."enum__cases_v_version_services";
   DROP TYPE "public"."enum__cases_v_version_sections_variant";
+  DROP TYPE "public"."enum__cases_v_version_segments";
   DROP TYPE "public"."enum__cases_v_version_status";`)
 }

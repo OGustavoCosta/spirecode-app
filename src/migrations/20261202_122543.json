@@ -637,6 +637,13 @@
         },
         "segments": {
           "name": "segments",
+          "type": "enum_cases_segments",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "segments_description": {
+          "name": "segments_description",
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
@@ -1116,6 +1123,13 @@
         },
         "version_segments": {
           "name": "version_segments",
+          "type": "enum__cases_v_version_segments",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version_segments_description": {
+          "name": "version_segments_description",
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
@@ -2040,6 +2054,22 @@
         "logo"
       ]
     },
+    "public.enum_cases_segments": {
+      "name": "enum_cases_segments",
+      "schema": "public",
+      "values": [
+        "Hotelaria",
+        "Turismo",
+        "Saúde",
+        "Educação",
+        "Varejo",
+        "Alimentos e bebidas",
+        "Construção civil",
+        "Indústria",
+        "Logística",
+        "Finanças"
+      ]
+    },
     "public.enum_cases_status": {
       "name": "enum_cases_status",
       "schema": "public",
@@ -2069,6 +2099,22 @@
         "logo"
       ]
     },
+    "public.enum__cases_v_version_segments": {
+      "name": "enum__cases_v_version_segments",
+      "schema": "public",
+      "values": [
+        "Hotelaria",
+        "Turismo",
+        "Saúde",
+        "Educação",
+        "Varejo",
+        "Alimentos e bebidas",
+        "Construção civil",
+        "Indústria",
+        "Logística",
+        "Finanças"
+      ]
+    },
     "public.enum__cases_v_version_status": {
       "name": "enum__cases_v_version_status",
       "schema": "public",
@@ -2088,6 +2134,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "22920163-7003-4ae7-93ad-9e5f29210568",
+  "id": "f2a80aa5-768e-4813-bb7e-bbfb8357154b",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
